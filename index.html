@@ -223,26 +223,6 @@
 
     .btn-sm { padding: 4px 8px; font-size: 11.5px; }
 
-    /* Backup JSON Status Badge */
-    .backup-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-    .backup-badge.ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .backup-badge.ok:hover { background: #d1fae5; }
-    .backup-badge.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
-    .backup-badge.warn:hover { background: #fef3c7; }
-    .backup-badge.alert { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-    .backup-badge.alert:hover { background: #fee2e2; }
-    .backup-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-
     /* Sync Cloud Badge */
     .sync-badge {
       display: inline-flex;
@@ -1430,6 +1410,7 @@
 
     .tabs-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 4px;
       background: var(--bg-subtle);
       padding: 3px;
@@ -1437,12 +1418,13 @@
       margin-bottom: 14px;
     }
     .tab-btn {
-      flex: 1;
+      flex: 1 1 auto;
       padding: 6px 10px;
       border-radius: 6px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
     }
     .tab-btn:hover { color: var(--text-primary); }
     .tab-btn.active {
@@ -1757,11 +1739,6 @@
             <span id="syncBadgeText">Sync Cloud</span>
           </button>
 
-          <button id="backupBadge" class="backup-badge alert" data-action="export-json" title="Clicca per esportare subito un backup JSON">
-            <span class="backup-dot"></span>
-            <span id="backupBadgeText">Backup mai eseguito</span>
-          </button>
-
           <button class="btn btn-ai" data-action="open-ai">
             <span>✨</span>
             <span>Analisi IA</span>
@@ -1771,17 +1748,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>Personalizza</span>
           </button>
-
-          <button class="btn" data-action="export-json">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Esporta JSON</span>
-          </button>
-
-          <label class="btn" title="Importa un file backup JSON precedente">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span>Importa JSON</span>
-            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
-          </label>
         </div>
       </div>
     </div>
@@ -2040,7 +2006,7 @@
   </div>
 
   <!-- =====================================================================
-       MODALE: PERSONALIZZA (3 TAB)
+       MODALE: PERSONALIZZA (4 TAB)
        ===================================================================== -->
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-box wide">
@@ -2055,6 +2021,7 @@
         <button class="tab-btn" id="tabBtn_categories" data-settings-tab="categories">🏷️ Categorie</button>
         <button class="tab-btn" id="tabBtn_statuses" data-settings-tab="statuses">🚦 Stati</button>
         <button class="tab-btn" id="tabBtn_presets" data-settings-tab="presets">🧩 Preset Tappe</button>
+        <button class="tab-btn" id="tabBtn_backup" data-settings-tab="backup">💾 Backup</button>
       </div>
 
       <div id="settingsTabContent"></div>
@@ -2785,7 +2752,9 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
 
-          renderBackupBadge();
+          if (!document.getElementById('settingsModal').classList.contains('hidden') && ui.settingsTab === 'backup') {
+            renderSettingsModal();
+          }
           showToast('Backup JSON esportato con successo.', 'success');
         } catch (err) {
           console.error(err);
@@ -2824,6 +2793,7 @@
                 ui.filterCategory = 'all';
                 ui.filterStatus = 'all';
                 ui.searchQuery = '';
+                closeModal('settingsModal');
                 safeRender();
                 showToast(`Backup importato: ${normalized.projects.length} progetti.`, 'success');
               },
@@ -4078,27 +4048,6 @@
       // =========================================================================
       // 5) RENDERING ENGINE
       // =========================================================================
-      function renderBackupBadge() {
-        const badge = document.getElementById('backupBadge');
-        const text = document.getElementById('backupBadgeText');
-        if (!state.lastExportAt) {
-          badge.className = 'backup-badge alert';
-          text.textContent = 'Backup mai eseguito';
-          return;
-        }
-        const diffDays = Math.floor((Date.now() - new Date(state.lastExportAt).getTime()) / (1000 * 60 * 60 * 24));
-        if (diffDays > 3) {
-          badge.className = 'backup-badge alert';
-          text.textContent = `Backup: ${diffDays}g fa`;
-        } else if (state.dirtySinceExport) {
-          badge.className = 'backup-badge warn';
-          text.textContent = 'Modifiche non esportate';
-        } else {
-          badge.className = 'backup-badge ok';
-          text.textContent = 'Backup aggiornato';
-        }
-      }
-
       function renderViewAndFilters() {
         const mode = state.settings.viewMode;
         document.querySelectorAll('[data-view-mode]').forEach(btn => {
@@ -4647,7 +4596,6 @@
       function safeRender() {
         try {
           renderSyncBadge();
-          renderBackupBadge();
           renderViewAndFilters();
           renderCalendarAndRoutines();
           renderProjects();
@@ -4873,9 +4821,9 @@
         document.getElementById('npMilestonesText').value = preset ? preset.milestones.join(', ') : '';
       }
 
-      // --- Modale Personalizza (3 Tab) ---
+      // --- Modale Personalizza (4 Tab) ---
       function renderSettingsModal() {
-        ['categories', 'statuses', 'presets'].forEach(t => {
+        ['categories', 'statuses', 'presets', 'backup'].forEach(t => {
           document.getElementById(`tabBtn_${t}`).classList.toggle('active', ui.settingsTab === t);
         });
         const body = document.getElementById('settingsTabContent');
@@ -4941,7 +4889,7 @@
               </div>
             </form>
           `;
-        } else {
+        } else if (ui.settingsTab === 'presets') {
           body.innerHTML = `
             <div class="tip-box">I preset definiscono le tappe iniziali proposte quando crei un nuovo progetto (separate da virgola).</div>
             <div class="cfg-list">
@@ -4967,6 +4915,46 @@
               </div>
               <button type="submit" class="btn btn-primary btn-sm">Aggiungi preset</button>
             </form>
+          `;
+        } else {
+          const sum = summarizeRoadmapData(state);
+          const hasExport = Boolean(state.lastExportAt);
+          const cardCls = !hasExport ? '' : (state.dirtySinceExport ? 'warn' : 'ok');
+          const statusTitle = !hasExport
+            ? 'Nessun backup JSON manuale salvato su file'
+            : (state.dirtySinceExport
+              ? 'Modifiche presenti rispetto all’ultimo file JSON esportato'
+              : 'File backup JSON aggiornato');
+          const cloudNote = isSyncConfigured()
+            ? 'Sync Cloud attivo: i dati vengono comunque salvati automaticamente sul tuo GitHub Gist privato.'
+            : 'Sync Cloud non collegato: puoi collegarlo dal pulsante Sync Cloud nella barra in alto oppure usare i file JSON qui sotto.';
+
+          body.innerHTML = `
+            <div class="tip-box">
+              Esporta una copia locale completa in formato <strong>JSON</strong> (progetti, tappe, calendario, turni, routine, categorie e preset) oppure ripristina un backup precedente. Le credenziali GitHub di Sync Cloud non vengono mai incluse nel file esportato.
+            </div>
+
+            <div class="sync-status-card ${cardCls}" style="margin-bottom:0;">
+              <div class="sync-status-top">
+                <span class="sync-status-title">${statusTitle}</span>
+                <span class="sync-status-sub">Ultimo export: ${formatItalianTimestamp(state.lastExportAt)}</span>
+              </div>
+              <div class="sync-status-sub">
+                Dati attuali: <strong>${sum.projects} progetti</strong> · <strong>${sum.tasks} micro-obiettivi</strong> · <strong>${sum.extras} impegni calendario</strong> · <strong>${sum.routines} routine</strong>
+              </div>
+              <div class="sync-status-sub">${cloudNote}</div>
+              <div class="sync-quick-actions" style="margin-top:4px;">
+                <button type="button" class="btn btn-primary" data-action="export-json">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Esporta JSON</span>
+                </button>
+                <label class="btn" title="Importa un file backup JSON precedente">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Importa JSON</span>
+                  <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+                </label>
+              </div>
+            </div>
           `;
         }
       }
